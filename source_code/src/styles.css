@@ -11,3 +11,48 @@ app-root {
   height: 100%;
   overflow: hidden;
 }
+
+@media (horizontal-viewport-segments: 2) {
+  :root {
+    --panel-left: env(viewport-segment-left 1 0);
+    --panel-top: env(viewport-segment-top 1 0);
+    --panel-width: env(viewport-segment-width 1 0);
+    --panel-height: env(viewport-segment-height 1 0);
+  }
+}
+
+@media (vertical-viewport-segments: 2) {
+  :root {
+    --panel-left: env(viewport-segment-left 0 1);
+    --panel-top: env(viewport-segment-top 0 1);
+    --panel-width: env(viewport-segment-width 0 1);
+    --panel-height: env(viewport-segment-height 0 1);
+  }
+}
+
+@media (horizontal-viewport-segments: 2), (vertical-viewport-segments: 2) {
+  :root {
+    --panel-bottom: calc(100% - var(--panel-top) - var(--panel-height));
+    background: #212529;
+  }
+
+  body {
+    width: env(viewport-segment-width 0 0);
+    height: env(viewport-segment-height 0 0);
+  }
+
+  .modal {
+    top: var(--panel-top);
+    left: var(--panel-left);
+    width: var(--panel-width);
+    height: var(--panel-height);
+  }
+
+  app-toasts {
+    position: fixed;
+    top: var(--panel-top);
+    left: var(--panel-left);
+    max-width: var(--panel-width);
+    z-index: 1200;
+  }
+}

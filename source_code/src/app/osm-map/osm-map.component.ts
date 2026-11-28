@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, HostListener } from '@angular/core';
+import { ChangeDetectorRef, Component, ChangeDetectionStrategy } from '@angular/core';
 import type { AfterViewInit, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Observable, Subscription } from 'rxjs';
@@ -14,6 +14,7 @@ declare let L: any;
   selector: 'app-osm-map',
   standalone: false,
   templateUrl: './osm-map.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./osm-map.component.css']
 })
 export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
@@ -34,6 +35,7 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private queryParamsSubscription?: Subscription;
   private osmLocationSubscription?: Subscription;
+  private layoutObserver?: ResizeObserver;
 
   constructor(
     private service: OsmMessageServiceService,
@@ -43,14 +45,18 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
   ) { }
 
   ngAfterViewInit() {
+    this.layoutObserver = new ResizeObserver(() => {
+      this.resizeMap();
+      this.changeDetectorRef.markForCheck();
+    });
+    this.layoutObserver.observe(document.body);
+    for (const id of ['titleBar', 'footer']) {
+      const element = document.getElementById(id);
+      if (element) this.layoutObserver.observe(element);
+    }
     setTimeout(() => {
       this.queryParamsSubscription = this.route.queryParams.subscribe(params => this.initializeMap(params));
     });
-  }
-
-  @HostListener('window:resize')
-  onWindowResize() {
-    this.resizeMap();
   }
 
   private initializeMap(params: any) {
@@ -167,18 +173,17 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   resizeMap() {
-    const titleBar = document.getElementById("titleBar");
     const footer = document.getElementById("footer");
-    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-    const chromeHeight = this.status ? 0 : (titleBar?.clientHeight || 0);
-    const mapHeight = viewportHeight - chromeHeight;
+    const mapElement = document.getElementById("map");
+    const viewportHeight = document.body.clientHeight;
+    const mapTop = mapElement?.getBoundingClientRect().top || 0;
+    const mapHeight = Math.max(0, viewportHeight - mapTop);
 
     this.footerHeight = this.status ? 0 : (footer?.clientHeight || 0);
     this.imgMarginTop = mapHeight - 89;
     this.imgMarginLeft = (document.body.clientWidth / 2) - 89;
     this.mapHeight = mapHeight;
 
-    const mapElement = document.getElementById("map");
     if (mapElement) {
       mapElement.style.height = `${mapHeight}px`;
     }
@@ -234,6 +239,7 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.layoutObserver?.disconnect();
     this.queryParamsSubscription?.unsubscribe();
     this.osmLocationSubscription?.unsubscribe();
     OsmMapComponent.map?.remove();

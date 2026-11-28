@@ -24,6 +24,9 @@ https://bitbucket.org/supernovaic/workspace/repositories/?project=%7B0a98332b-1b
 
   [1]: https://i.sstatic.net/PEhIg.gif
 
+## To generate the code:
+
+`ng build --configuration production --base-href /gravitynow-angular/`
 
 ### Follow me at:
 

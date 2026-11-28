@@ -1,4 +1,4 @@
-import { Component, Injectable, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Injectable, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import type { OnInit } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
@@ -37,6 +37,7 @@ export class OSMService {
   standalone: false,
   providers: [OSMService],
   templateUrl: './navbar-search.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./navbar-search.component.css']
 })
 export class NavbarSearchComponent implements OnInit {

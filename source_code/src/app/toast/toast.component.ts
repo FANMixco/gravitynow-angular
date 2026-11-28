@@ -1,4 +1,4 @@
-import { Component, TemplateRef } from '@angular/core';
+import { Component, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { ToastService } from '../services/toast.service';
 
 @Component({
@@ -21,6 +21,7 @@ import { ToastService } from '../services/toast.service';
       </ngb-toast>
     }
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: {'[class.ngb-toasts]': 'true'}
 })
 export class ToastComponent {

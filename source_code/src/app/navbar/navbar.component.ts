@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import type { OnInit } from '@angular/core';
 import { OsmMessageServiceService } from '../services/osm-message-service.service';
 import { OsmLocation } from '../classes/osm-location';
@@ -12,6 +12,7 @@ import { ComparisonComponent } from '../comparison/comparison.component';
   selector: 'app-navbar',
   standalone: false,
   templateUrl: './navbar.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./navbar.component.css']
 })
 export class NavbarComponent implements OnInit {

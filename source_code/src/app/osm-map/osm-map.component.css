@@ -78,3 +78,30 @@
 .mapbox .overlay .topCircle {
     pointer-events: initial;
 }
+
+@media (horizontal-viewport-segments: 2), (vertical-viewport-segments: 2) {
+    .mapbox .overlay {
+        position: fixed;
+        top: calc(var(--panel-top) + var(--panel-height) / 2);
+        left: calc(var(--panel-left) + var(--panel-width) / 2);
+        bottom: auto;
+        transform: translate(-50%, -50%);
+        width: min(180px, calc(var(--panel-width) - 2rem), calc(var(--panel-height) - 7rem));
+        height: auto;
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        background: #000 !important;
+        color: #fff !important;
+    }
+
+    #divGContainer {
+        margin-top: 0;
+        line-height: 1.15;
+    }
+
+    #lblGravity,
+    #lblGUnit {
+        display: block;
+    }
+}

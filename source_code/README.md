@@ -1,27 +1,19 @@
-# GravityNow
+# Gravity Now! GitHub Pages build
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 8.3.3.
+Use Node.js 24 LTS (24.15 or newer). From `source_code`, run these commands in PowerShell.
 
-## Development server
+```powershell
+npm ci
+npm run build -- --configuration production --base-href /gravitynow-angular/
+```
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+After the build succeeds, copy its contents to the repository root, where GitHub Pages serves the app.
 
-## Code scaffolding
+```powershell
+Copy-Item -Path .\dist\GravityNow\* -Destination .. -Recurse -Force
+git -C .. status --short
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Remove old hashed bundles and other generated files that are absent from `dist/GravityNow`. Review the changes, then commit and push them to the publishing branch shown under **Settings → Pages**.
 
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+To preview locally, run `npm start` from `source_code`. Add `?isApp=true` to the URL for the compact edition.

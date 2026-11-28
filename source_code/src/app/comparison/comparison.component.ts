@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import type { OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { CelestialObjects } from '../classes/celestial-objects';
@@ -14,6 +14,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
     TranslateModule
   ],
   templateUrl: './comparison.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./comparison.component.css']
 })
 export class ComparisonComponent implements OnInit {

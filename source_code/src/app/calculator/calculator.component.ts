@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import type { OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { WrongValues, Gravity } from '../classes/gravity';
@@ -13,6 +13,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
     TranslateModule
   ],
   templateUrl: './calculator.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./calculator.component.css']
 })
 export class CalculatorComponent implements OnInit {

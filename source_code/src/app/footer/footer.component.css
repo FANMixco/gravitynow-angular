@@ -1,8 +1,8 @@
 #footer {
     position: fixed;
-    left: 0;
-    bottom: 0;
-    width: 100%;
+    left: var(--panel-left, 0px);
+    bottom: var(--panel-bottom, 0px);
+    width: var(--panel-width, 100%);
     text-align: center;
     z-index: 500;
 }
