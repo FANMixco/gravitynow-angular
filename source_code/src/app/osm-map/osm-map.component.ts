@@ -7,6 +7,7 @@ import { Gravity } from '../classes/gravity';
 import { OsmLocation } from '../classes/osm-location';
 import { OsmMessageServiceService } from '../services/osm-message-service.service';
 import { TranslateService } from '@ngx-translate/core';
+import { GravityValuesService } from '../services/gravity-values';
 
 declare let L: any;
 
@@ -41,7 +42,8 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
     private service: OsmMessageServiceService,
     private translateService: TranslateService,
     private route: ActivatedRoute,
-    private changeDetectorRef: ChangeDetectorRef
+    private changeDetectorRef: ChangeDetectorRef,
+    private gravityValuesService: GravityValuesService
   ) { }
 
   ngAfterViewInit() {
@@ -144,7 +146,7 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
       draggable: isDraggable
     });
 
-    marker.on('dragend', this.dragMarker);
+    marker.on('dragend', (event: any) => this.dragMarker(event));
 
     OsmMapComponent.map.addLayer(marker);
 
@@ -207,6 +209,12 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
   async setNewMarker(loc: any, translations: any){
     let result = await new Gravity().getAltitude(parseFloat(loc[0]),parseFloat(loc[1]));
 
+    this.gravityValuesService.updateValues(
+      result.results[0].latitude,
+      result.results[0].longitude,
+      result.results[0].elevation
+    );
+
     let isImperial = localStorage.getItem('isMetric') == "true" ? false : true;
 
     let markerIcon = new L.DivIcon({
@@ -219,24 +227,39 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit() { }
 
-  async dragMarker(event: any) {
-    // @ts-ignore
-    let position = this.getLatLng();
-    // @ts-ignore
-    this.setLatLng(position, {
-      draggable: 'true'
-    }).bindPopup(position).update();
+    async dragMarker(event: any) {
+  const marker = event.target;
+  const position = marker.getLatLng();
 
-    let isImperial = localStorage.getItem('isMetric') == "true" ? false : true;
+  marker.bindPopup(position.toString()).update();
 
-    let result = await new Gravity().getAltitude(position.lat, position.lng);
-    let gResult = new Gravity().GetGravity(result.results[0].latitude, result.results[0].elevation, true, isImperial).toFixed(2);
+  const isImperial = localStorage.getItem('isMetric') !== "true";
 
-    const gravityLabel = document.getElementById("lblGravity");
-    const unitLabel = document.getElementById("lblGUnit");
-    if (gravityLabel) gravityLabel.innerHTML = `${gResult}`;
-    if (unitLabel) unitLabel.innerHTML = localStorage.getItem('defaultUnits') || '';
-  }
+  const result = await new Gravity().getAltitude(
+    position.lat,
+    position.lng
+  );
+
+  const { latitude, longitude, elevation } = result.results[0];
+
+  this.gravityValuesService.updateValues(
+    latitude,
+    longitude,
+    elevation
+  );
+
+  const gResult = new Gravity()
+    .GetGravity(latitude, elevation, true, isImperial)
+    .toFixed(2);
+
+  this.gravityResult = gResult;
+
+  const gravityLabel = document.getElementById("lblGravity");
+  const unitLabel = document.getElementById("lblGUnit");
+
+  if (gravityLabel) gravityLabel.innerHTML = gResult;
+  if (unitLabel) unitLabel.innerHTML = this.defaultUnits;
+}
 
   ngOnDestroy() {
     this.layoutObserver?.disconnect();

@@ -12,6 +12,7 @@
     "LatitudeFull": "Latitud:",
     "LatitudeShort": "Latitud",
     "AltitudeFull": "Altitud:",
+    "LongitudeFull": "Longitud:",
     "ErrorLat": "Latitud incorrecta, debe ser entre -90° y +90°",
     "ErrorEverest": "La altitud no puede ser mayor que el Monte Everest",
     "ErrorDeadSea": "La altitud no puede debajo del Mar Muerto",

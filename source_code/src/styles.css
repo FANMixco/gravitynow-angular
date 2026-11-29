@@ -41,6 +41,14 @@ app-root {
     height: env(viewport-segment-height 0 0);
   }
 
+  app-values-subbar {
+  position: fixed;
+  top: calc(var(--panel-top) + 56px);
+  left: var(--panel-left);
+  width: var(--panel-width);
+  z-index: 1000;
+}
+
   .modal {
     top: var(--panel-top);
     left: var(--panel-left);

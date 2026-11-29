@@ -9,7 +9,7 @@ import { NavbarComponent } from './navbar/navbar.component';
 import { NavbarSearchComponent } from './navbar-search/navbar-search.component';
 import { FooterComponent } from './footer/footer.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { HttpClientModule, HttpClient } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { OsmMessageServiceService } from './services/osm-message-service.service';
 import { AboutComponent } from './about/about.component';
 import { CalculatorComponent } from './calculator/calculator.component';
@@ -18,6 +18,8 @@ import { HelpComponent } from './help/help.component';
 import { ToastComponent } from './toast/toast.component';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { TranslateModule, TranslateLoader, TranslateService } from '@ngx-translate/core';
+import { ValuesSubbarComponent } from './values-subbar/values-subbar.component';
+import { GravityValuesService } from './services/gravity-values';
 
 export function translateHttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -28,6 +30,7 @@ export function translateHttpLoaderFactory(http: HttpClient) {
         AppComponent,
         OsmMapComponent,
         NavbarComponent,
+        ValuesSubbarComponent,
         NavbarSearchComponent,
         ToastComponent
     ],
@@ -36,7 +39,6 @@ export function translateHttpLoaderFactory(http: HttpClient) {
         AppRoutingModule,
         NgbModule,
         FormsModule,
-        HttpClientModule,
         ReactiveFormsModule,
         FooterComponent,
         AboutComponent,
@@ -51,7 +53,7 @@ export function translateHttpLoaderFactory(http: HttpClient) {
             }
         })
     ],
-    providers: [OsmMessageServiceService],
+    providers: [OsmMessageServiceService, GravityValuesService],
     bootstrap: [AppComponent]
 })
 export class AppModule { 
