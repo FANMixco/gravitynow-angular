@@ -23,6 +23,8 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
 
   gravityResult: string = "G";
   defaultUnits: string = "m/s²";
+  altitudeUnits = 'm';
+  selectedLocation: { latitude: number; longitude: number; altitude: number | null } | null = null;
   mapHeight: number = 0;
   footerHeight: number = 0;
   imgMarginTop: number = 0;
@@ -63,7 +65,10 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
     let isDraggable = true;
     let isMetric = true;
     this.status = false;
+    this.gravityResult = 'G';
     this.defaultUnits = "m/s²";
+    this.altitudeUnits = 'm';
+    this.selectedLocation = null;
     this.newLoc = null;
 
     if (params['isApp']) {
@@ -74,6 +79,7 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
       isMetric = params['isMetric'] == "true" ? true : false;
       if (!isMetric) {
         this.defaultUnits = 'ft/s²';
+        this.altitudeUnits = 'ft';
       }
     }
 
@@ -90,17 +96,6 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.newLoc) {
       curLocation = [this.newLoc[0], this.newLoc[1]];
       isDraggable = false;
-      const isImperial = isMetric ? false : true;
-
-      new Gravity().getAltitude(this.newLoc[0], this.newLoc[1]).then(function(result){
-        return new Gravity().GetGravity(result.results[0].latitude, result.results[0].elevation, true, isImperial).toFixed(2);
-      }).then((gResult: any) => {
-        this.gravityResult = gResult;
-        const gravityLabel = document.getElementById("lblGravity");
-        const unitLabel = document.getElementById("lblGUnit");
-        if (gravityLabel) gravityLabel.innerHTML = `${gResult}`;
-        if (unitLabel) unitLabel.innerHTML = this.defaultUnits;
-      });
     }
     else {
       // El Salvador
@@ -144,13 +139,20 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
       draggable: isDraggable
     });
 
-    marker.on('dragend', this.dragMarker);
+    marker.on('dragend', () => {
+      const position = marker.getLatLng();
+      marker.bindPopup(position).update();
+      void this.selectLocation([position.lat, position.lng]);
+    });
 
     OsmMapComponent.map.addLayer(marker);
 
     OsmMapComponent.map.on('click', (e: any) => this.setNewMarker([e.latlng.lat, e.latlng.lng], this.translateService.store.translations[`${this.translateService.defaultLang}`]));
     OsmMapComponent.map.on('locationfound', (e: any) => this.setNewMarker([e.latlng.lat, e.latlng.lng], this.translateService.store.translations[`${this.translateService.defaultLang}`]));
 
+    if (this.newLoc || !this.status) {
+      void this.selectLocation(curLocation, this.newLoc !== null);
+    }
     this.subscribeToLocationSearch();
     this.resizeMap();
   }
@@ -204,41 +206,52 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
       loc[1] <= 180;
   }
 
-  async setNewMarker(loc: any, translations: any){
-    let result = await new Gravity().getAltitude(parseFloat(loc[0]),parseFloat(loc[1]));
+  private async setNewMarker(loc: number[], translations: any) {
+    const map = OsmMapComponent.map;
+    const reading = await this.selectLocation(loc, !this.status);
+    if (!reading || map !== OsmMapComponent.map) return;
 
-    let isImperial = localStorage.getItem('isMetric') == "true" ? false : true;
-
-    let markerIcon = new L.DivIcon({
+    const { latitude, longitude, elevation, gravity } = reading;
+    const markerIcon = new L.DivIcon({
       className: 'my-div-icon',
       html: `<img style="height:32px;width:23.5px" class="my-div-image" src="assets/img/Map_pin_icon.svg"/>
-                <span class="my-div-span">${new Gravity().GetGravity(result.results[0].latitude, result.results[0].elevation, true, isImperial).toFixed(4)}${this.defaultUnits}</span>`
+                <span class="my-div-span">${gravity.toFixed(4)}${this.defaultUnits}</span>`
     });
-    new L.marker(loc, { icon: markerIcon }).bindTooltip(`${translations.Latitude}: ${result.results[0].latitude.toFixed(2)}Â°, ${translations.Longitude}: ${result.results[0].longitude.toFixed(2)}Â°, ${translations.Altitude}: ${result.results[0].elevation}m`).addTo(OsmMapComponent.map);
+    L.marker(loc, { icon: markerIcon })
+      .bindTooltip(`${translations?.Latitude ?? 'lat'}: ${latitude.toFixed(2)}°, ${translations?.Longitude ?? 'lng'}: ${longitude.toFixed(2)}°, ${translations?.Altitude ?? 'alt'}: ${elevation}m`)
+      .addTo(map);
+  }
+
+  private async selectLocation([latitude, longitude]: number[], updateGravity = true) {
+    const selection = { latitude, longitude, altitude: null };
+    this.selectedLocation = selection;
+    if (updateGravity) this.gravityResult = 'G';
+    this.changeDetectorRef.markForCheck();
+
+    const gravityModel = new Gravity();
+    const isImperial = this.altitudeUnits === 'ft';
+    try {
+      const response = await gravityModel.getAltitude(latitude, longitude);
+      const elevation = response?.results?.[0]?.elevation;
+      if (typeof elevation !== 'number' || !Number.isFinite(elevation)) return;
+
+      const gravity = gravityModel.GetGravity(latitude, elevation, true, isImperial);
+      if (this.selectedLocation === selection) {
+        this.selectedLocation = { ...selection, altitude: isImperial ? gravityModel.ChangeToFeet(elevation) : elevation };
+        if (updateGravity) this.gravityResult = gravity.toFixed(2);
+        this.changeDetectorRef.markForCheck();
+      }
+      return { latitude, longitude, elevation, gravity };
+    } catch {
+      // Keep the coordinates visible if elevation is unavailable.
+      return;
+    }
   }
 
   ngOnInit() { }
 
-  async dragMarker(event: any) {
-    // @ts-ignore
-    let position = this.getLatLng();
-    // @ts-ignore
-    this.setLatLng(position, {
-      draggable: 'true'
-    }).bindPopup(position).update();
-
-    let isImperial = localStorage.getItem('isMetric') == "true" ? false : true;
-
-    let result = await new Gravity().getAltitude(position.lat, position.lng);
-    let gResult = new Gravity().GetGravity(result.results[0].latitude, result.results[0].elevation, true, isImperial).toFixed(2);
-
-    const gravityLabel = document.getElementById("lblGravity");
-    const unitLabel = document.getElementById("lblGUnit");
-    if (gravityLabel) gravityLabel.innerHTML = `${gResult}`;
-    if (unitLabel) unitLabel.innerHTML = localStorage.getItem('defaultUnits') || '';
-  }
-
   ngOnDestroy() {
+    this.selectedLocation = null;
     this.layoutObserver?.disconnect();
     this.queryParamsSubscription?.unsubscribe();
     this.osmLocationSubscription?.unsubscribe();

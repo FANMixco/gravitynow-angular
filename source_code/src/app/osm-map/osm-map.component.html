@@ -6,10 +6,26 @@
             <div class="map-loading-text">Loading map...</div>
         </div>
     }
-    <div class="topCircle row-fluid overlay text-white-50">
-        <div id="divGContainer">
-            <label id="lblGravity">{{gravityResult}}</label>
-            <label id="lblGUnit"></label>
+    <div class="map-readout">
+        <div class="topCircle bg-dark text-white-50">
+            <div id="divGContainer">
+                <span id="lblGravity">{{ gravityResult }}</span>
+                <span id="lblGUnit">{{ gravityResult === 'G' ? '' : defaultUnits }}</span>
+            </div>
         </div>
+        @if (!status && selectedLocation; as location) {
+            <ul class="location-chips" role="list" aria-label="Location coordinates">
+                <li class="bg-dark text-white"><span>lat</span> {{ location.latitude | number:'1.2-4' }}°</li>
+                <li class="bg-dark text-white">
+                    <span>alt</span>
+                    @if (location.altitude !== null) {
+                        {{ location.altitude | number:'1.0-0' }} {{ altitudeUnits }}
+                    } @else {
+                        —
+                    }
+                </li>
+                <li class="bg-dark text-white"><span>lon</span> {{ location.longitude | number:'1.2-4' }}°</li>
+            </ul>
+        }
     </div>
 </div>
