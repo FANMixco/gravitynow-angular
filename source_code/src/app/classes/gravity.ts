@@ -1,3 +1,5 @@
+import type { Vector } from 'astronomy-engine';
+
 export enum WrongValues {
   Latitude,
   Everest,
@@ -38,16 +40,34 @@ export class Gravity {
       }
     }
 
-    let IGF = 9.780327 * (1 + 0.0053024 * Math.pow(Math.sin(lat), 2) - 0.0000058 * Math.pow(Math.sin(2 * lat), 2));
-
-    let FAC = -3.086 * Math.pow(10, -6) * alt;
-
-    let g = IGF + FAC;
-
-    if (g < 9.7639 || g > 9.8337) {
-        g = 9.798;
-    }
+    const g = this.baseGravity(lat, !isMap && isImperial ? this.ChangeToMetres(alt) : alt);
     return isImperial ? this.ChangeToFeet(g) : g;
+  }
+
+  public async getLocalGravity(latitude: number, longitude: number, altitudeMetres: number, utc = new Date()): Promise<number> {
+    const { Body, GeoMoon, HelioVector, KM_PER_AU, MakeTime, MassProduct, Observer, ObserverVector } = await import('astronomy-engine');
+    const time = MakeTime(utc);
+    const observer = ObserverVector(time, new Observer(latitude, longitude, altitudeMetres), false);
+    const radius = observer.Length();
+    const lunar = this.tidalCorrection(observer, radius, GeoMoon(time), MassProduct(Body.Moon));
+    // Reversing the Sun-to-Earth vector leaves its distance and the squared cosine unchanged.
+    const solar = this.tidalCorrection(observer, radius, HelioVector(Body.Earth, time), MassProduct(Body.Sun));
+    // Astronomy Engine uses AU and days. Convert the summed acceleration to m/s².
+    const tides = (lunar + solar) * (KM_PER_AU * 1000) / 86400 ** 2;
+    return this.baseGravity(latitude, altitudeMetres) + tides;
+  }
+
+  private baseGravity(latitude: number, altitudeMetres: number): number {
+    const phi = latitude * Math.PI / 180;
+    const igf = 9.780327 * (1 + 0.0053024 * Math.sin(phi) ** 2 - 0.0000058 * Math.sin(2 * phi) ** 2);
+    const fac = -3.086e-6 * altitudeMetres;
+    return igf + fac;
+  }
+
+  private tidalCorrection(observer: Vector, radius: number, body: Vector, gm: number): number {
+    const distance = body.Length();
+    const cosine = (observer.x * body.x + observer.y * body.y + observer.z * body.z) / (radius * distance);
+    return (gm * radius / distance ** 3) * (1 - 3 * cosine ** 2);
   }
 
   public ChangeToMetres(value : number) : number {

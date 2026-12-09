@@ -3,23 +3,23 @@
     @if (isMapLoading) {
         <div class="map-loading-overlay">
             <div class="map-loading-spinner"></div>
-            <div class="map-loading-text">Loading map...</div>
+            <div class="map-loading-text" translate>MapLoading</div>
         </div>
     }
     <div class="map-readout">
         <div class="topCircle bg-dark text-white-50">
             <div id="divGContainer">
                 <span id="lblGravity">{{ gravityResult }}</span>
-                <span id="lblGUnit">{{ gravityResult === 'G' ? '' : defaultUnits }}</span>
+                <span id="lblGUnit">{{ gravityResult === 'G' ? '' : gravityUnits }}</span>
             </div>
         </div>
-        @if (!status && selectedLocation; as location) {
-            <ul class="location-chips" role="list" aria-label="Location coordinates">
+        @if (selectedLocation; as location) {
+            <ul class="location-chips" role="list" [attr.aria-label]="'LocationCoordinates' | translate">
                 <li class="bg-dark text-white"><span>lat</span> {{ location.latitude | number:'1.2-4' }}°</li>
                 <li class="bg-dark text-white">
                     <span>alt</span>
                     @if (location.altitude !== null) {
-                        {{ location.altitude | number:'1.0-0' }} {{ altitudeUnits }}
+                        {{ displayAltitude | number:'1.0-0' }} {{ altitudeUnits }}
                     } @else {
                         —
                     }

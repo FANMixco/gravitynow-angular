@@ -4,7 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { CelestialObjects } from '../classes/celestial-objects';
 import { Gravity } from '../classes/gravity';
 import { ReactiveFormsModule, UntypedFormGroup, UntypedFormBuilder } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-comparison',
@@ -25,7 +25,6 @@ export class ComparisonComponent implements OnInit {
 
   comparisonForm!: UntypedFormGroup;
 
-  translations: any;
   wResult: string = "";
   messageComparisonStyle: string = "text-primary";
   gResult: string = "";
@@ -35,7 +34,7 @@ export class ComparisonComponent implements OnInit {
   celestialStrFirstGravity: string = "9.798 m/s²";
   celestialStrSecondGravity: string = "9.798 m/s²";
 
-  constructor(private formBuilder: UntypedFormBuilder, public activeModal: NgbActiveModal, private translateService: TranslateService) { }
+  constructor(private formBuilder: UntypedFormBuilder, public activeModal: NgbActiveModal) { }
 
   calcWeight(weight: number, selectedValueCO1: number, selectedValueCO2: number, selectedWUnits: number){
     if (weight == undefined) {
@@ -148,7 +147,6 @@ export class ComparisonComponent implements OnInit {
 
   ngOnInit() {
     this.celestialObjects = new CelestialObjects().getCelestialObjects();
-    this.translations=this.translateService.store.translations[`${this.translateService.defaultLang}`];
 
     this.comparisonForm = this.formBuilder.group({
       weight: '',

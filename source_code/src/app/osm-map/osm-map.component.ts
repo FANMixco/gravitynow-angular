@@ -6,6 +6,7 @@ import { Observable, Subscription } from 'rxjs';
 import { Gravity } from '../classes/gravity';
 import { OsmLocation } from '../classes/osm-location';
 import { OsmMessageServiceService } from '../services/osm-message-service.service';
+import { DisplaySettingsService } from '../services/display-settings.service';
 import { TranslateService } from '@ngx-translate/core';
 
 declare let L: any;
@@ -21,9 +22,8 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
 
   static map: any;
 
-  gravityResult: string = "G";
-  defaultUnits: string = "m/s²";
-  altitudeUnits = 'm';
+  private readonly gravityModel = new Gravity();
+  private gravityMetres: number | null = null;
   selectedLocation: { latitude: number; longitude: number; altitude: number | null } | null = null;
   mapHeight: number = 0;
   footerHeight: number = 0;
@@ -43,8 +43,28 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
     private service: OsmMessageServiceService,
     private translateService: TranslateService,
     private route: ActivatedRoute,
-    private changeDetectorRef: ChangeDetectorRef
+    private changeDetectorRef: ChangeDetectorRef,
+    private displaySettings: DisplaySettingsService
   ) { }
+
+  get gravityResult(): string {
+    if (this.gravityMetres === null) return 'G';
+    const gravity = this.displaySettings.isMetric() ? this.gravityMetres : this.gravityModel.ChangeToFeet(this.gravityMetres);
+    return gravity.toFixed(2);
+  }
+
+  get gravityUnits(): string {
+    return this.displaySettings.isMetric() ? 'm/s²' : 'ft/s²';
+  }
+
+  get altitudeUnits(): string {
+    return this.displaySettings.isMetric() ? 'm' : 'ft';
+  }
+
+  get displayAltitude(): number | null {
+    const altitude = this.selectedLocation?.altitude ?? null;
+    return altitude === null || this.displaySettings.isMetric() ? altitude : this.gravityModel.ChangeToFeet(altitude);
+  }
 
   ngAfterViewInit() {
     this.layoutObserver = new ResizeObserver(() => {
@@ -63,11 +83,8 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private initializeMap(params: any) {
     let isDraggable = true;
-    let isMetric = true;
     this.status = false;
-    this.gravityResult = 'G';
-    this.defaultUnits = "m/s²";
-    this.altitudeUnits = 'm';
+    this.gravityMetres = null;
     this.selectedLocation = null;
     this.newLoc = null;
 
@@ -75,21 +92,14 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
       this.status = params['isApp'] == "true" ? true : false;
     }
 
-    if (params['isMetric']) {
-      isMetric = params['isMetric'] == "true" ? true : false;
-      if (!isMetric) {
-        this.defaultUnits = 'ft/s²';
-        this.altitudeUnits = 'ft';
-      }
+    if (params['isMetric'] === 'true' || params['isMetric'] === 'false') {
+      this.displaySettings.setMetric(params['isMetric'] === 'true');
     }
 
     if (params['newLoc']) {
       const parsedLocation = params['newLoc'].split(',').map(Number);
       this.newLoc = this.isValidLatLng(parsedLocation) ? parsedLocation : null;
     }
-
-    localStorage.setItem('isMetric', `${isMetric}`);
-    localStorage.setItem('defaultUnits', this.defaultUnits);
 
     let curLocation: number[];
 
@@ -126,7 +136,7 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
 
     tileLayer.addTo(OsmMapComponent.map);
 
-    L.control.locate().addTo(OsmMapComponent.map);
+    L.control.locate({ drawMarker: false, showCompass: false }).addTo(OsmMapComponent.map);
     OsmMapComponent.map.attributionControl.setPrefix(false);
 
     const markerIcon = L.icon({
@@ -147,12 +157,13 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
 
     OsmMapComponent.map.addLayer(marker);
 
-    OsmMapComponent.map.on('click', (e: any) => this.setNewMarker([e.latlng.lat, e.latlng.lng], this.translateService.store.translations[`${this.translateService.defaultLang}`]));
-    OsmMapComponent.map.on('locationfound', (e: any) => this.setNewMarker([e.latlng.lat, e.latlng.lng], this.translateService.store.translations[`${this.translateService.defaultLang}`]));
+    OsmMapComponent.map.on('click', (e: any) => this.setNewMarker([e.latlng.lat, e.latlng.lng]));
+    OsmMapComponent.map.on('locationfound', ({ latlng }: { latlng: { lat: number; lng: number } }) => {
+      marker.setLatLng(latlng);
+      void this.selectLocation([latlng.lat, latlng.lng]);
+    });
 
-    if (this.newLoc || !this.status) {
-      void this.selectLocation(curLocation, this.newLoc !== null);
-    }
+    void this.selectLocation(curLocation);
     this.subscribeToLocationSearch();
     this.resizeMap();
   }
@@ -163,7 +174,7 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
       const selectedLocation = [Number(value.lat), Number(value.lon)];
 
       if (this.isValidLatLng(selectedLocation) && OsmMapComponent.map) {
-        this.setNewMarker(selectedLocation, this.translateService.store.translations[`${this.translateService.defaultLang}`]);
+        this.setNewMarker(selectedLocation);
         OsmMapComponent.map.setView(selectedLocation, 4);
       }
     });
@@ -206,44 +217,48 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
       loc[1] <= 180;
   }
 
-  private async setNewMarker(loc: number[], translations: any) {
+  private async setNewMarker(loc: number[]) {
     const map = OsmMapComponent.map;
-    const reading = await this.selectLocation(loc, !this.status);
+    const reading = await this.selectLocation(loc);
     if (!reading || map !== OsmMapComponent.map) return;
 
     const { latitude, longitude, elevation, gravity } = reading;
     const markerIcon = new L.DivIcon({
       className: 'my-div-icon',
       html: `<img style="height:32px;width:23.5px" class="my-div-image" src="assets/img/Map_pin_icon.svg"/>
-                <span class="my-div-span">${gravity.toFixed(4)}${this.defaultUnits}</span>`
+                <span class="my-div-span" data-pin-units="metric">${gravity.toFixed(4)} m/s²</span>
+                <span class="my-div-span" data-pin-units="imperial">${this.gravityModel.ChangeToFeet(gravity).toFixed(4)} ft/s²</span>`
     });
     L.marker(loc, { icon: markerIcon })
-      .bindTooltip(`${translations?.Latitude ?? 'lat'}: ${latitude.toFixed(2)}°, ${translations?.Longitude ?? 'lng'}: ${longitude.toFixed(2)}°, ${translations?.Altitude ?? 'alt'}: ${elevation}m`)
+      .bindTooltip(() => {
+        const altitude = this.displaySettings.isMetric() ? elevation : this.gravityModel.ChangeToFeet(elevation);
+        const labels = this.translateService.instant(['Latitude', 'Longitude', 'Altitude']);
+        return `${labels.Latitude}: ${latitude.toFixed(2)}°, ${labels.Longitude}: ${longitude.toFixed(2)}°, ${labels.Altitude}: ${altitude.toFixed(0)} ${this.altitudeUnits}`;
+      })
       .addTo(map);
   }
 
-  private async selectLocation([latitude, longitude]: number[], updateGravity = true) {
-    const selection = { latitude, longitude, altitude: null };
+  private async selectLocation([latitude, longitude]: number[]) {
+    const selection = { latitude, longitude, altitude: null as number | null };
     this.selectedLocation = selection;
-    if (updateGravity) this.gravityResult = 'G';
+    this.gravityMetres = null;
     this.changeDetectorRef.markForCheck();
 
-    const gravityModel = new Gravity();
-    const isImperial = this.altitudeUnits === 'ft';
     try {
-      const response = await gravityModel.getAltitude(latitude, longitude);
+      const response = await this.gravityModel.getAltitude(latitude, longitude);
       const elevation = response?.results?.[0]?.elevation;
       if (typeof elevation !== 'number' || !Number.isFinite(elevation)) return;
 
-      const gravity = gravityModel.GetGravity(latitude, elevation, true, isImperial);
+      selection.altitude = elevation;
+      if (this.selectedLocation === selection) this.changeDetectorRef.markForCheck();
+      const gravity = await this.gravityModel.getLocalGravity(latitude, longitude, elevation);
       if (this.selectedLocation === selection) {
-        this.selectedLocation = { ...selection, altitude: isImperial ? gravityModel.ChangeToFeet(elevation) : elevation };
-        if (updateGravity) this.gravityResult = gravity.toFixed(2);
+        this.gravityMetres = gravity;
         this.changeDetectorRef.markForCheck();
       }
       return { latitude, longitude, elevation, gravity };
     } catch {
-      // Keep the coordinates visible if elevation is unavailable.
+      // Keep available location data visible if a lookup or calculation fails.
       return;
     }
   }

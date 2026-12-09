@@ -2,7 +2,8 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { ToastService } from './services/toast.service';
 import { LocalStorage } from './classes/local-storage';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { DisplaySettingsService } from './services/display-settings.service';
 
 @Component({
   selector: 'app-root',
@@ -16,11 +17,14 @@ export class AppComponent {
   localStorage: LocalStorage = new LocalStorage();
   status: boolean = true;
 
-  constructor(public toastService: ToastService, private route: ActivatedRoute) {
+  constructor(public toastService: ToastService, route: ActivatedRoute, router: Router, displaySettings: DisplaySettingsService) {
     this.getFirstRun();
 
-    this.route.queryParams.subscribe(params => {
-      this.status = params['isApp'] == "true" ? false : true;
+    route.queryParams.subscribe(params => {
+      const isApp = router.navigated ? params['isApp'] : new URLSearchParams(window.location.search).get('isApp');
+      const compact = isApp === 'true';
+      this.status = !compact;
+      displaySettings.setCompact(compact);
     });
   }
 

@@ -7,6 +7,7 @@ import { AboutComponent } from '../about/about.component';
 import { HelpComponent } from '../help/help.component';
 import { CalculatorComponent } from '../calculator/calculator.component';
 import { ComparisonComponent } from '../comparison/comparison.component';
+import { SettingsComponent } from '../settings/settings.component';
 
 @Component({
   selector: 'app-navbar',
@@ -18,6 +19,7 @@ import { ComparisonComponent } from '../comparison/comparison.component';
 export class NavbarComponent implements OnInit {
 
   @Input() currentLocation: any;
+  @Input() compact = false;
   navbarOpen = false;
 
   constructor(private service: OsmMessageServiceService, private modalService: NgbModal){
@@ -46,6 +48,10 @@ export class NavbarComponent implements OnInit {
 
   openAbout() {
     this.modalService.open(AboutComponent, {centered: true, scrollable: true});
+  }
+
+  openSettings() {
+    this.modalService.open(SettingsComponent, { centered: true, scrollable: true, ariaLabelledBy: 'settings-title' });
   }
 
   ngOnInit() {

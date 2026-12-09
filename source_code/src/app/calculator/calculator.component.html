@@ -1,28 +1,34 @@
 <div class="modal-header">
     <h4 class="modal-title" id="modal-primary-title" translate>Calculator</h4>
-    <button type="button" class="btn-close ms-auto" aria-label="Close" (click)="activeModal.dismiss('Cross click')"></button>
+    <button type="button" class="btn-close ms-auto" [attr.aria-label]="'Close' | translate" (click)="activeModal.dismiss('Cross click')"></button>
 </div>
 <div class="modal-body">
     <form [formGroup]="calcForm">
         <div class="mb-3">
-            <label for="txtLatitude" translate>LatitudeFull</label>
-            <input type="number" class="form-control" placeholder="{{enterLat}}" min="-90" max="90" formControlName="latitude">
+            <label for="txtLatitude" class="form-label" translate>LatitudeFull</label>
+            <input id="txtLatitude" type="number" class="form-control" [placeholder]="'EnterLatitude' | translate" min="-90" max="90" step="any" formControlName="latitude">
         </div>
         <div class="mb-3">
-            <label for="txtAltitude" translate>AltitudeFull</label>
-            <input type="number" class="form-control" placeholder="{{enterAlt}}" formControlName="altitude">
+            <label for="txtAltitude" class="form-label" translate>AltitudeFull</label>
+            <input id="txtAltitude" type="number" class="form-control" [placeholder]="'EnterAltitude' | translate" step="any" formControlName="altitude">
         </div>
         <div class="mb-3">
-            <label for="cmbUnits" translate>Units</label>
-            <select class="form-select" formControlName="gUnits">
+            <label for="txtLongitude" class="form-label" translate>LongitudeFull</label>
+            <input id="txtLongitude" type="number" class="form-control" [placeholder]="'EnterLongitude' | translate"
+                   min="-180" max="180" step="any" formControlName="longitude" aria-describedby="longitude-help">
+            <div id="longitude-help" class="form-text" translate>LongitudeHelp</div>
+        </div>
+        <div class="mb-3">
+            <label for="cmbUnits" class="form-label" translate>Units</label>
+            <select id="cmbUnits" class="form-select" formControlName="gUnits">
                 @for (option of gUnits; track option.value) {
                     <option [value]="option.value">{{option.name}}</option>
                 }
             </select>
         </div>
         <div class="mb-3">
-            <label for="rangeDec"><span translate>DecimalPlaces</span> {{decimalNumbers}}</label>
-            <input formControlName="rangeDec" value="5" type="range" class="form-range" id="customRange1" min="1" max="10" step="1">
+            <label for="rangeDec" class="form-label"><span translate>DecimalPlaces</span> {{decimalNumbers}}</label>
+            <input id="rangeDec" formControlName="rangeDec" type="range" class="form-range" min="1" max="10" step="1">
         </div>
         <div class="mb-3 centered">
             <p [className]="messageStyle">{{gResult}}</p>

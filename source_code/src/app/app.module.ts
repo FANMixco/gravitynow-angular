@@ -17,7 +17,7 @@ import { ComparisonComponent } from './comparison/comparison.component';
 import { HelpComponent } from './help/help.component';
 import { ToastComponent } from './toast/toast.component';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { TranslateModule, TranslateLoader, TranslateService } from '@ngx-translate/core';
+import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 
 export function translateHttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -54,17 +54,4 @@ export function translateHttpLoaderFactory(http: HttpClient) {
     providers: [OsmMessageServiceService],
     bootstrap: [AppComponent]
 })
-export class AppModule { 
-  availableLng = ['en', 'es'];
-
-  constructor(private translateService: TranslateService) {
-    let tmpLng = 'en';
-
-    let currentLng = window.navigator.language.substring(0,2);
-
-    if (this.availableLng.includes(currentLng))
-      tmpLng = currentLng;
-
-    translateService.setDefaultLang(tmpLng);
-  }
-}
+export class AppModule {}

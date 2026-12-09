@@ -23,6 +23,7 @@
     "@ng-bootstrap/ng-bootstrap": "^21.0.0",
     "@ngx-translate/core": "^14.0.0",
     "@ngx-translate/http-loader": "^7.0.0",
+    "astronomy-engine": "^2.1.19",
     "bootstrap": "^5.3.3",
     "leaflet": "^1.9.4",
     "leaflet.locatecontrol": "^0.79.0",

@@ -2,12 +2,13 @@
     display: block;
 }
 
-.form-control {
+.input-group {
     width: 250px;
+    max-width: 100%;
 }
 
-@media (max-width: 991.98px) {
-    .form-control {
+@media (max-width: 991.98px), (horizontal-viewport-segments: 2) {
+    .input-group {
         width: 100%;
     }
 }

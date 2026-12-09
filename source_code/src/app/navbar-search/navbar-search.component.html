@@ -1,1 +1,7 @@
-<input id="app-navbar-search" type="text" class="form-control" (selectItem)="selectedItem($event)" [class.is-invalid]="searchFailed" [(ngModel)]="model" [ngbTypeahead]="search" placeholder="{{'LocationSearch' | translate}}" />
+<div class="input-group" role="search">
+    <span class="input-group-text" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+    <input id="app-navbar-search" type="search" class="form-control" (selectItem)="selectedItem($event)"
+           [class.is-invalid]="searchFailed" [(ngModel)]="model" [ngbTypeahead]="search"
+           container="body" popupClass="location-search-results"
+           [attr.aria-label]="'LocationSearch' | translate" [placeholder]="'LocationSearch' | translate">
+</div>

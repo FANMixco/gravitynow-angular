@@ -12,6 +12,33 @@ app-root {
   overflow: hidden;
 }
 
+[data-gravity-units="metric"] [data-pin-units="imperial"],
+[data-gravity-units="imperial"] [data-pin-units="metric"] {
+  display: none;
+}
+
+[data-bs-theme="dark"] .modal .text-primary {
+  color: var(--bs-primary-text-emphasis) !important;
+}
+
+[data-bs-theme="dark"] .modal .text-success {
+  color: var(--bs-success-text-emphasis) !important;
+}
+
+[data-bs-theme="dark"] .modal .text-danger {
+  color: var(--bs-danger-text-emphasis) !important;
+}
+
+.location-search-results {
+  max-width: min(32rem, calc(var(--panel-width, 100vw) - 4.5rem));
+  max-height: min(16rem, 40vh);
+  overflow: auto;
+}
+
+.location-search-results .dropdown-item {
+  white-space: normal;
+}
+
 @media (horizontal-viewport-segments: 2) {
   :root {
     --panel-left: env(viewport-segment-left 1 0);

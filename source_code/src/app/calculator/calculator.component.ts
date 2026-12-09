@@ -18,34 +18,49 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 })
 export class CalculatorComponent implements OnInit {
 
-  enterLat: string = "";
-  enterAlt: string = "";
   messageStyle: string = "text-primary";
   gResult: string = "";
   decimalNumbers: string = "5";
   calcForm!: UntypedFormGroup;
-  translations: any;
   gUnits: any[] = [];
+  private calculationId = 0;
 
-  calcGravity(latitude:number, altitude:number, selectedGUnits:number) {
+  async calcGravity(latitude: number, altitude: number, selectedGUnits: number, longitude: number | null = null) {
+    const calculationId = ++this.calculationId;
     this.messageStyle ="text-danger";
-    
-    let g = new Gravity();
+    const model = new Gravity();
+    const imperial = selectedGUnits === 1;
 
-    let gravity = parseFloat(g.GetGravity(latitude, altitude, false, selectedGUnits == 0 ? false : true).toFixed(parseInt(this.decimalNumbers)));
+    if (longitude !== null && (!Number.isFinite(longitude) || Math.abs(longitude) > 180)) {
+      this.gResult = this.translateService.instant('ErrorLon');
+      return;
+    }
+
+    let gravity = model.GetGravity(latitude, altitude, false, imperial);
     switch (gravity) {
       case WrongValues.Latitude:
-        this.gResult = `${this.translations.ErrorLat}`;
+        this.gResult = this.translateService.instant('ErrorLat');
         break;
       case WrongValues.Everest:
-        this.gResult = `${this.translations.ErrorEverest}: ${(selectedGUnits == 1 ? g.ChangeToMetres(g.EVEREST).toFixed(0) + "ft": g.EVEREST + "m")}`;
+        this.gResult = `${this.translateService.instant('ErrorEverest')}: ${imperial ? model.ChangeToFeet(model.EVEREST).toFixed(0) + ' ft' : model.EVEREST + ' m'}`;
         break;
       case WrongValues.DeadSea:
-        this.gResult = `${this.translations.ErrorDeadSea}: ${(selectedGUnits == 1 ? g.ChangeToMetres(g.DEAD_SEA).toFixed(0) + "ft": g.DEAD_SEA + "m")}`;
+        this.gResult = `${this.translateService.instant('ErrorDeadSea')}: ${imperial ? model.ChangeToFeet(model.DEAD_SEA).toFixed(0) + ' ft' : model.DEAD_SEA + ' m'}`;
         break;
       default:
-        this.gResult = gravity + (selectedGUnits == 1 ? " ft/s²" : " m/s²");
-        this.messageStyle ="text-primary";
+        if (longitude !== null) {
+          this.gResult = '';
+          try {
+            const corrected = await model.getLocalGravity(latitude, longitude, imperial ? model.ChangeToMetres(altitude) : altitude);
+            gravity = imperial ? model.ChangeToFeet(corrected) : corrected;
+          } catch {
+            if (calculationId === this.calculationId) this.gResult = this.translateService.instant('TideError');
+            return;
+          }
+        }
+        if (calculationId !== this.calculationId) return;
+        this.gResult = parseFloat(gravity.toFixed(Number(this.decimalNumbers))) + (imperial ? ' ft/s²' : ' m/s²');
+        this.messageStyle = 'text-primary';
     }
   }
 
@@ -54,21 +69,21 @@ export class CalculatorComponent implements OnInit {
   onChanges(): void {
     this.calcForm.valueChanges.subscribe(val => {
       this.decimalNumbers = val.rangeDec;
-      if (val.latitude == '' || val.altitude == '') {
+      if (val.latitude === '' || val.latitude === null || val.altitude === '' || val.altitude === null) {
+        this.calculationId++;
         this.gResult = "";
       }
       else {
-          this.calcGravity(parseFloat(val.latitude), parseFloat(val.altitude), parseInt(val.gUnits));
+        const longitude = val.longitude === '' || val.longitude === null ? null : Number(val.longitude);
+        void this.calcGravity(Number(val.latitude), Number(val.altitude), Number(val.gUnits), longitude);
       }
     });
   }
 
   ngOnInit() {
-    this.translations=this.translateService.store.translations[`${this.translateService.defaultLang}`];
-    this.enterAlt = this.translations.EnterAltitude;
-    this.enterLat = this.translations.EnterLatitude;
     this.calcForm = this.formBuilder.group({
       latitude: '',
+      longitude: '',
       altitude: '',
       gUnits: 0,
       rangeDec: 5

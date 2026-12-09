@@ -43,6 +43,15 @@
                 </div>
                 <p class="caption" translate>GravityDesc21</p>
                 <p><span translate>GravityDesc51</span> <a target="blank" href="https://goo.gl/maps/Vah5YCPKbk32"><span translate>GravityDesc52</span></a><span translate>GravityDesc53</span><a target="blank" href="https://goo.gl/maps/tc287in2Vnt"><span translate>GravityDesc54</span></a><span translate>GravityDesc55</span></p>
+                <h4 translate>AstronomicalGravityCorrection</h4>
+                <p translate>AstronomicalGravityIntro</p>
+                <figure>
+                    <div class="centered">
+                        <img class="horizontalMax h-auto" src="./assets/img/Earth-Moon-Orbit-Sun.gif" width="777" height="437"
+                             [alt]="'AstronomicalGravityImageAlt' | translate" loading="lazy">
+                    </div>
+                    <figcaption class="caption mt-2" translate>AstronomicalGravityCaption</figcaption>
+                </figure>
                 <p class="caption"><span translate>MoreInformation</span>:</p>
                 <p class="caption">¹ <span translate>GravityTitle1</span>&nbsp;<a target="blank" href="https://spaceplace.nasa.gov/what-is-gravity/en/">spaceplace.nasa.gov/what-is-gravity/en</a></p>
                 <p class="caption">² <span translate>GravityTitle3</span>&nbsp;<a target="blank" href="https://www.newscientist.com/article/dn24068-gravity-map-reveals-earths-extremes">www.newscientist.com/article/dn24068-gravity-map-reveals-earths-extremes</a></p>
@@ -54,9 +63,10 @@
                 <br />
                 <h3 translate>GravityTitle4</h3>
                 <p translate>Formula1</p>
-                <p class="centered"><span class="fontItalic">ICF</span> = 9.780327 (1 + 0.0053024<span class="fontItalic">sin</span>²Φ - 0.0000058<span class="fontItalic">sin</span>²2Φ)</p>
+                <p class="centered"><span class="fontItalic">IGF</span> = 9.780327 (1 + 0.0053024<span class="fontItalic">sin</span>²Φ - 0.0000058<span class="fontItalic">sin</span>²2Φ)</p>
                 <p class="centered"><span class="fontItalic">FAC</span> = -3.086 ✕ 10<sup>-6</sup> ✕ <span class="fontItalic">h</span></p>
-                <p class="centered fontItalic">g = IGF + FAC</p>
+                <p class="centered fontItalic">Δg = (GM ✕ R / d³) ✕ (1 − 3cos²θ)</p>
+                <p class="centered fontItalic">g = IGF + FAC + Δg<sub translate>Moon</sub> + Δg<sub translate>Sun</sub></p>
                 <p><b translate>Formula2</b></p>
                 <ul>
                     <li><b>g</b> = <span translate>Formula3</span></li>
@@ -64,6 +74,11 @@
                     <li><b>FAC</b> = <span translate>Formula5</span></li>
                     <li><b>Φ</b> = <span translate>LatitudeShort</span></li>
                     <li><b>h</b> = <span translate>Formula7</span></li>
+                    <li><b>Δg</b> = <span translate>FormulaTidalCorrection</span></li>
+                    <li><b>GM</b> = <span translate>FormulaTidalGM</span></li>
+                    <li><b>R</b> = <span translate>FormulaTidalRadius</span></li>
+                    <li><b>d</b> = <span translate>FormulaTidalDistance</span></li>
+                    <li><b>θ</b> = <span translate>FormulaTidalAngle</span></li>
                 </ul>
                 <p><b translate>Formula12</b></p>
                 <p><b translate>LatitudeShort</b></p>
@@ -71,6 +86,9 @@
                 <p translate>Formula13_2</p>
                 <p><b translate>Formula10</b></p>
                 <p translate>Formula11</p>
+                <p><b translate>FormulaTides</b></p>
+                <p translate>FormulaTidalTime</p>
+                <p translate>FormulaTidalDisplay</p>
                 <p class="caption"><span translate>MoreInformation</span>:</p>
                 <p class="caption">¹ <span translate>Formula14</span>&nbsp;<a target="blank" href="http://en.wikipedia.org/wiki/International_Gravity_Formula">en.wikipedia.org/wiki/International_Gravity_Formula</a></p>
                 <p class="caption">² <span translate>Formula15</span>&nbsp;<a target="blank" href="http://en.wikipedia.org/wiki/Gravity_of_Earth#Free_air_correction">en.wikipedia.org/wiki/Gravity_of_Earth#Free_air_correction</a></p>
