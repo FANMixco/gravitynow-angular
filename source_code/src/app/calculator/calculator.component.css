@@ -1,3 +1,9 @@
 .centered {
     text-align: center;
 }
+
+.calculator-result.text-primary {
+    font-size: 1.375rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}

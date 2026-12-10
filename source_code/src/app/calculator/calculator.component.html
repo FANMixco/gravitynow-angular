@@ -31,7 +31,8 @@
             <input id="rangeDec" formControlName="rangeDec" type="range" class="form-range" min="1" max="10" step="1">
         </div>
         <div class="mb-3 centered">
-            <p [className]="messageStyle">{{gResult}}</p>
+            <output class="calculator-result" [class]="messageStyle"
+                    for="txtLatitude txtAltitude txtLongitude cmbUnits rangeDec">{{gResult}}</output>
         </div>
     </form>
 </div>

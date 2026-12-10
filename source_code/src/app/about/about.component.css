@@ -10,11 +10,20 @@
     max-width: 300px;
 }
 
-.logo {
+.android-logo {
+    display: inline-block;
+    position: relative;
+}
+
+.android-logo img {
+    display: block;
     max-width: 96px;
 }
 
-.logoWindows {
-    max-width: 70px;
-    margin: 13px;
+.android-wordmark {
+    visibility: hidden;
+    position: absolute;
+    inset: 0;
+    clip-path: inset(62% 0 0);
+    filter: invert(1);
 }

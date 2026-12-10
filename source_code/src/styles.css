@@ -17,6 +17,64 @@ app-root {
   display: none;
 }
 
+#map .gravity-pin-value {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 6px;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 4px;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--bs-box-shadow-sm);
+}
+
+[data-bs-theme="dark"] #map {
+  background-color: var(--bs-tertiary-bg);
+}
+
+[data-bs-theme="dark"] #map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(.88) contrast(.9);
+}
+
+[data-bs-theme="dark"] #map :is(.leaflet-bar a, .leaflet-tooltip, .leaflet-control-attribution) {
+  background-color: var(--bs-body-bg);
+  border-color: var(--bs-border-color);
+  color: var(--bs-body-color);
+}
+
+[data-bs-theme="dark"] #map .leaflet-bar a:hover {
+  background-color: var(--bs-tertiary-bg);
+}
+
+[data-bs-theme="dark"] #map .leaflet-control-locate:not(.active, .following) .leaflet-control-locate-location-arrow,
+[data-bs-theme="dark"] #map .leaflet-control-locate-spinner {
+  filter: invert(1);
+}
+
+[data-bs-theme="dark"] #map .leaflet-control-locate.active:not(.following) .leaflet-control-locate-location-arrow {
+  filter: brightness(1.45);
+}
+
+[data-bs-theme="dark"] #map .leaflet-tooltip-top::before {
+  border-top-color: var(--bs-body-bg);
+}
+
+[data-bs-theme="dark"] #map .leaflet-tooltip-bottom::before {
+  border-bottom-color: var(--bs-body-bg);
+}
+
+[data-bs-theme="dark"] #map .leaflet-tooltip-left::before {
+  border-left-color: var(--bs-body-bg);
+}
+
+[data-bs-theme="dark"] #map .leaflet-tooltip-right::before {
+  border-right-color: var(--bs-body-bg);
+}
+
 [data-bs-theme="dark"] .modal .text-primary {
   color: var(--bs-primary-text-emphasis) !important;
 }
@@ -27,6 +85,14 @@ app-root {
 
 [data-bs-theme="dark"] .modal .text-danger {
   color: var(--bs-danger-text-emphasis) !important;
+}
+
+[data-bs-theme="dark"] app-about #spaceLogo {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+[data-bs-theme="dark"] app-about .android-logo .android-wordmark {
+  visibility: visible;
 }
 
 .location-search-results {

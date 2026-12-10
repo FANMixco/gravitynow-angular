@@ -152,18 +152,18 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
     marker.on('dragend', () => {
       const position = marker.getLatLng();
       marker.bindPopup(position).update();
-      void this.selectLocation([position.lat, position.lng]);
+      void this.updateGreenMarkerReading([position.lat, position.lng]);
     });
 
     OsmMapComponent.map.addLayer(marker);
 
-    OsmMapComponent.map.on('click', (e: any) => this.setNewMarker([e.latlng.lat, e.latlng.lng]));
+    OsmMapComponent.map.on('click', (e: any) => this.addGravityPin([e.latlng.lat, e.latlng.lng]));
     OsmMapComponent.map.on('locationfound', ({ latlng }: { latlng: { lat: number; lng: number } }) => {
       marker.setLatLng(latlng);
-      void this.selectLocation([latlng.lat, latlng.lng]);
+      void this.updateGreenMarkerReading([latlng.lat, latlng.lng]);
     });
 
-    void this.selectLocation(curLocation);
+    void this.updateGreenMarkerReading(curLocation);
     this.subscribeToLocationSearch();
     this.resizeMap();
   }
@@ -174,7 +174,7 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
       const selectedLocation = [Number(value.lat), Number(value.lon)];
 
       if (this.isValidLatLng(selectedLocation) && OsmMapComponent.map) {
-        this.setNewMarker(selectedLocation);
+        void this.addGravityPin(selectedLocation);
         OsmMapComponent.map.setView(selectedLocation, 4);
       }
     });
@@ -217,19 +217,24 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
       loc[1] <= 180;
   }
 
-  private async setNewMarker(loc: number[]) {
+  private async addGravityPin([latitude, longitude]: number[]) {
     const map = OsmMapComponent.map;
-    const reading = await this.selectLocation(loc);
-    if (!reading || map !== OsmMapComponent.map) return;
+    const elevation = await this.getElevation(latitude, longitude);
+    if (elevation === undefined || map !== OsmMapComponent.map) return;
 
-    const { latitude, longitude, elevation, gravity } = reading;
+    const gravity = await this.gravityModel.getLocalGravity(latitude, longitude, elevation).catch(() => undefined);
+    if (gravity === undefined || map !== OsmMapComponent.map) return;
+
     const markerIcon = new L.DivIcon({
-      className: 'my-div-icon',
-      html: `<img style="height:32px;width:23.5px" class="my-div-image" src="assets/img/Map_pin_icon.svg"/>
-                <span class="my-div-span" data-pin-units="metric">${gravity.toFixed(4)} m/s²</span>
-                <span class="my-div-span" data-pin-units="imperial">${this.gravityModel.ChangeToFeet(gravity).toFixed(4)} ft/s²</span>`
+      className: 'gravity-pin',
+      iconSize: [24, 32],
+      iconAnchor: [12, 32],
+      tooltipAnchor: [12, -16],
+      html: `<img src="assets/img/Map_pin_icon.svg" width="24" height="32" alt="">
+             <span class="gravity-pin-value" data-pin-units="metric">${gravity.toFixed(4)} m/s²</span>
+             <span class="gravity-pin-value" data-pin-units="imperial">${this.gravityModel.ChangeToFeet(gravity).toFixed(4)} ft/s²</span>`
     });
-    L.marker(loc, { icon: markerIcon })
+    L.marker([latitude, longitude], { icon: markerIcon })
       .bindTooltip(() => {
         const altitude = this.displaySettings.isMetric() ? elevation : this.gravityModel.ChangeToFeet(elevation);
         const labels = this.translateService.instant(['Latitude', 'Longitude', 'Altitude']);
@@ -238,29 +243,28 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
       .addTo(map);
   }
 
-  private async selectLocation([latitude, longitude]: number[]) {
+  private async updateGreenMarkerReading([latitude, longitude]: number[]) {
     const selection = { latitude, longitude, altitude: null as number | null };
     this.selectedLocation = selection;
     this.gravityMetres = null;
     this.changeDetectorRef.markForCheck();
 
-    try {
-      const response = await this.gravityModel.getAltitude(latitude, longitude);
-      const elevation = response?.results?.[0]?.elevation;
-      if (typeof elevation !== 'number' || !Number.isFinite(elevation)) return;
+    const elevation = await this.getElevation(latitude, longitude);
+    if (elevation === undefined || this.selectedLocation !== selection) return;
 
-      selection.altitude = elevation;
-      if (this.selectedLocation === selection) this.changeDetectorRef.markForCheck();
-      const gravity = await this.gravityModel.getLocalGravity(latitude, longitude, elevation);
-      if (this.selectedLocation === selection) {
-        this.gravityMetres = gravity;
-        this.changeDetectorRef.markForCheck();
-      }
-      return { latitude, longitude, elevation, gravity };
-    } catch {
-      // Keep available location data visible if a lookup or calculation fails.
-      return;
+    selection.altitude = elevation;
+    this.changeDetectorRef.markForCheck();
+    const gravity = await this.gravityModel.getLocalGravity(latitude, longitude, elevation).catch(() => undefined);
+    if (gravity !== undefined && this.selectedLocation === selection) {
+      this.gravityMetres = gravity;
+      this.changeDetectorRef.markForCheck();
     }
+  }
+
+  private async getElevation(latitude: number, longitude: number): Promise<number | undefined> {
+    const response = await this.gravityModel.getAltitude(latitude, longitude).catch(() => undefined);
+    const elevation = response?.results?.[0]?.elevation;
+    return typeof elevation === 'number' && Number.isFinite(elevation) ? elevation : undefined;
   }
 
   ngOnInit() { }
