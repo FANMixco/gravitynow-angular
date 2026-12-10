@@ -123,7 +123,7 @@ export class OsmMapComponent implements OnInit, AfterViewInit, OnDestroy {
     this.isMapLoading = true;
 
     const tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> <span class="osm-attribution-contributors">contributors</span>'
     });
 
     tileLayer.on('loading', () => {

@@ -32,6 +32,28 @@ app-root {
   box-shadow: var(--bs-box-shadow-sm);
 }
 
+#map .leaflet-bottom.leaflet-right {
+  bottom: var(--footer-offset, 0px);
+}
+
+@media (max-width: 991.98px) {
+  #map .osm-attribution-contributors {
+    display: block;
+    text-align: right;
+  }
+}
+
+@media (max-width: 380px), (max-width: 991.98px) and (orientation: portrait) {
+  #map .leaflet-bottom.leaflet-right {
+    top: 0;
+    bottom: auto;
+  }
+
+  #map .leaflet-control-attribution {
+    margin: 8px 8px 0 0;
+  }
+}
+
 [data-bs-theme="dark"] #map {
   background-color: var(--bs-tertiary-bg);
 }
@@ -44,6 +66,10 @@ app-root {
   background-color: var(--bs-body-bg);
   border-color: var(--bs-border-color);
   color: var(--bs-body-color);
+}
+
+[data-bs-theme="dark"] #map .leaflet-control-attribution a {
+  color: var(--bs-link-color);
 }
 
 [data-bs-theme="dark"] #map .leaflet-bar a:hover {
@@ -132,6 +158,10 @@ app-root {
   body {
     width: env(viewport-segment-width 0 0);
     height: env(viewport-segment-height 0 0);
+  }
+
+  #map {
+    --footer-offset: 0px;
   }
 
   .modal {
