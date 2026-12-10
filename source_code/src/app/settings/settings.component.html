@@ -27,9 +27,13 @@
             <option value="imperial">{{ 'Imperial' | translate }} (ft/s², ft)</option>
         </select>
     </div>
-    <div class="form-check form-switch">
-        <input #theme id="dark-mode" class="form-check-input" type="checkbox" role="switch"
-               [checked]="settings.darkMode()" (change)="settings.setDarkMode(theme.checked)">
-        <label class="form-check-label" for="dark-mode" translate>DarkMode</label>
+    <div>
+        <label class="form-label" for="display-theme" translate>Theme</label>
+        <select #theme id="display-theme" class="form-select"
+                [value]="settings.themePreference()" (change)="settings.setTheme(theme.value)">
+            <option value="system">{{ 'SystemTheme' | translate }}</option>
+            <option value="light">{{ 'LightMode' | translate }}</option>
+            <option value="dark">{{ 'DarkMode' | translate }}</option>
+        </select>
     </div>
 </div>
