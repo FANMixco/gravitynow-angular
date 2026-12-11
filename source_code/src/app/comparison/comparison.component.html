@@ -1,18 +1,18 @@
 <div class="modal-header">
     <h4 class="modal-title" id="modal-primary-title" translate>Comparison</h4>
-    <button type="button" class="btn-close ms-auto" aria-label="Close" (click)="activeModal.dismiss('Cross click')"></button>
+    <button type="button" class="btn-close ms-auto" [attr.aria-label]="'Close' | translate" (click)="activeModal.dismiss('Cross click')"></button>
 </div>
 <div class="modal-body">
     <form [formGroup]="comparisonForm">
         <div class="mb-3">
             <div class="row">
                 <div class="col-8">
-                    <label for="txtWeight" translate>YourWeight</label>
-                    <input min="1" type="number" class="form-control" placeholder="Weight" formControlName="weight">
+                    <label for="txtWeight" class="form-label" translate>YourWeight</label>
+                    <input id="txtWeight" min="1" type="number" class="form-control" [placeholder]="'EnterWeight' | translate" formControlName="weight">
                 </div>
                 <div class="col-4">
-                    <label for="cmbUnitsWeight" translate>Units</label>
-                    <select class="form-select" formControlName="selectedWUnits">
+                    <label for="cmbUnitsWeight" class="form-label" translate>Units</label>
+                    <select id="cmbUnitsWeight" class="form-select" formControlName="selectedWUnits">
                         @for (option of wUnits; track option.value) {
                             <option [value]="option.value">{{option.name}}</option>
                         }
@@ -21,19 +21,19 @@
             </div>
         </div>
         <div class="mb-3">
-            <label for="cmbGUnits" translate>GUnits</label>
-            <select class="form-select" formControlName="selectedGUnits">
+            <label for="cmbGUnits" class="form-label" translate>GUnits</label>
+            <select id="cmbGUnits" class="form-select" formControlName="selectedGUnits">
                 @for (option of gUnits; track option.value) {
                     <option [value]="option.value">{{option.name}}</option>
                 }
             </select>
         </div>
-        <div class="row">
+        <div class="row mb-3">
             <div class="col">
-                <label for="cmbFirstCelestialObject" translate>FirstCelestial</label>
-                <select class="form-select" formControlName="selectedValueCO1">
+                <label for="cmbFirstCelestialObject" class="form-label" translate>FirstCelestial</label>
+                <select id="cmbFirstCelestialObject" class="form-select mb-3" formControlName="selectedValueCO1">
                     @for (option of celestialObjects; track option.value) {
-                        <option [value]="option.value">{{option.name}}</option>
+                        <option [value]="option.value">{{ option.name | translate }}</option>
                     }
                 </select>
                 <div class="centered">
@@ -42,10 +42,10 @@
                 </div>
             </div>
             <div class="col">
-                <label for="cmbSecondCelestialObject" translate>SecondCelestial</label>
-                <select class="form-select" formControlName="selectedValueCO2">
+                <label for="cmbSecondCelestialObject" class="form-label" translate>SecondCelestial</label>
+                <select id="cmbSecondCelestialObject" class="form-select mb-3" formControlName="selectedValueCO2">
                     @for (option of celestialObjects; track option.value) {
-                        <option [value]="option.value">{{option.name}}</option>
+                        <option [value]="option.value">{{ option.name | translate }}</option>
                     }
                 </select>
                 <div class="centered">

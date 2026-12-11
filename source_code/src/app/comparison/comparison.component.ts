@@ -1,10 +1,10 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import type { OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { CelestialObjects } from '../classes/celestial-objects';
 import { Gravity } from '../classes/gravity';
 import { ReactiveFormsModule, UntypedFormGroup, UntypedFormBuilder } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-comparison',
@@ -34,7 +34,7 @@ export class ComparisonComponent implements OnInit {
   celestialStrFirstGravity: string = "9.798 m/s²";
   celestialStrSecondGravity: string = "9.798 m/s²";
 
-  constructor(private formBuilder: UntypedFormBuilder, public activeModal: NgbActiveModal) { }
+  constructor(private formBuilder: UntypedFormBuilder, public activeModal: NgbActiveModal, private translate: TranslateService) { }
 
   calcWeight(weight: number, selectedValueCO1: number, selectedValueCO2: number, selectedWUnits: number){
     if (weight == undefined) {
@@ -62,19 +62,22 @@ export class ComparisonComponent implements OnInit {
   }
 
   setWeight(initialWeight:number, newWeight:number, selectedValueCO2:number, selectedWUnits:number){
+    const params = {
+      body: this.translate.instant(this.celestialObjects[selectedValueCO2].name),
+      weight: newWeight,
+      unit: this.wUnits[selectedWUnits].name
+    };
     if (newWeight < initialWeight) {
       this.messageComparisonStyle = "text-success";
-      // @ts-ignore
-      this.wResult = `You are going to be lighter in ${this.celestialObjects[selectedValueCO2].name} check it out! ${newWeight} ${this.wUnits[selectedWUnits].name}`;
+      this.wResult = this.translate.instant('LightWeight', params);
     }
     else if (newWeight > initialWeight) {
       this.messageComparisonStyle = "text-danger";
-      // @ts-ignore
-      this.wResult = `Your weight in ${this.celestialObjects[selectedValueCO2].name} is greater check it out! ${newWeight} ${this.wUnits[selectedWUnits].name}`;
+      this.wResult = this.translate.instant('HeavyWeight', params);
     }
     else if (newWeight == initialWeight) {
       this.messageComparisonStyle = "text-primary";
-      this.wResult = "Same weight";
+      this.wResult = this.translate.instant('SameWeight');
     }
     else {
       this.messageComparisonStyle = "text-primary";
@@ -90,24 +93,19 @@ export class ComparisonComponent implements OnInit {
 
     let data = new CelestialObjects();
 
-    let gPercentage = data.percentageGravity(selectedValueCO1, selectedValueCO2);
-
-    let extra:string = "";
-
-    if (selectedValueCO1 == 3 || selectedValueCO1 == 4 || selectedValueCO1 == 0) {
-        extra = "the ";
-    }
+    const params = {
+      body: this.translate.instant(this.celestialObjects[selectedValueCO1].name),
+      percent: data.percentageGravity(selectedValueCO1, selectedValueCO2).toFixed(0)
+    };
 
     switch (data.comparedGravity(selectedValueCO1, selectedValueCO2)) {
         case 0:
             this.messageGComparisonStyle = "text-success";
-            // @ts-ignore
-            this.gResult = `The gravity in ${extra}${this.celestialObjects[selectedValueCO1].name} is bigger in: ${gPercentage.toFixed(0)}%`;
+            this.gResult = this.translate.instant('GravBigger', params);
             break;
         case 1:
             this.messageGComparisonStyle = "text-danger";
-            // @ts-ignore
-            this.gResult = `The gravity in ${extra}${this.celestialObjects[selectedValueCO1].name} is smaller in: ${gPercentage.toFixed(0)}%`;
+            this.gResult = this.translate.instant('GravSmaller', params);
             break;
     }
   }

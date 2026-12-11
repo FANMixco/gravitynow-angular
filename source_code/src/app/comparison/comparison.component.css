@@ -3,5 +3,6 @@
 }
 
 .imgCelestialObject {
+    width: 100%;
     max-width: 192px;
 }
