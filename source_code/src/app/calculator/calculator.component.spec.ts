@@ -7,20 +7,6 @@ import { CalculatorComponent } from './calculator.component';
 describe('CalculatorComponent', () => {
   let component: CalculatorComponent;
   let fixture: ComponentFixture<CalculatorComponent>;
-  const translateServiceStub = {
-    defaultLang: 'en',
-    store: {
-      translations: {
-        en: {
-          EnterAltitude: 'Enter altitude',
-          EnterLatitude: 'Enter latitude',
-          ErrorLat: 'Invalid latitude',
-          ErrorEverest: 'Above Everest',
-          ErrorDeadSea: 'Below Dead Sea'
-        }
-      }
-    }
-  };
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -28,10 +14,7 @@ describe('CalculatorComponent', () => {
         CalculatorComponent,
         TranslateModule.forRoot()
       ],
-      providers: [
-        NgbActiveModal,
-        { provide: TranslateService, useValue: translateServiceStub }
-      ]
+      providers: [NgbActiveModal]
     })
     .compileComponents();
   }));
@@ -44,5 +27,24 @@ describe('CalculatorComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('uses the active language for input prompts and unit choices', () => {
+    const translate = TestBed.inject(TranslateService);
+    translate.setTranslation('es', {
+      EnterLatitude: 'Introduce la latitud',
+      EnterAltitude: 'Introduce la altitud',
+      EnterLongitude: 'Introduce la longitud',
+      Metric: 'Métricas',
+      Imperial: 'Imperiales'
+    });
+    translate.use('es');
+    fixture.detectChanges();
+
+    const root: HTMLElement = fixture.nativeElement;
+    expect(Array.from(root.querySelectorAll<HTMLInputElement>('input[type=number]'), input => input.placeholder))
+      .toEqual(['Introduce la latitud', 'Introduce la altitud', 'Introduce la longitud']);
+    expect(Array.from(root.querySelectorAll('option'), option => option.textContent?.trim()))
+      .toEqual(['Métricas (m/s²)', 'Imperiales (ft/s²)']);
   });
 });

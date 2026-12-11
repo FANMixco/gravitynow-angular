@@ -102,11 +102,11 @@
     "GravityCDesc": "La gravedad de la Tierra medida por la misión GRACE de la NASA, muestra las desviaciones de la gravedad teórica de una Tierra suavemente idealizada, el llamado elipsoide terrestre. El color rojo muestra las áreas donde la gravedad es más fuerte y el color azul revela las áreas donde la gravedad es más débil. (Versión animada)",
     "GravityDesc11": "La gravedad, es un fenómeno natural por el cual todos los cuerpos físicos se atraen entre sí. Es más comúnmente reconocido y experimentado como el agente que da peso a los objetos físicos, y hace que los objetos físicos a caer hacia el suelo cuando se deja caer desde una altura. [¹]",
     "GravityDesc12": "Su valor estándar en la Tierra es de 9.80665 m/s² (32.1740 ft/s²) es el adoptado originalmente por el Comité Internacional de Pesas y Medidas en 1901 por 45° de latitud, aunque se ha demostrado que es demasiado alto en unas cinco partes por diez mil.",
-    "GravityDesc2": "Una animación de la gravedad en el trabajo. Albert Einstein describió la gravedad como una curva en el espacio que envuelve un objeto, como una estrella o un planeta. Si hay otro objeto cerca, se introduce en la curva. Crédito del texto: NASA",
-    "GravityCDesc2": "¿Por qué aterrizas en el suelo cuando saltas en lugar de flotar en el espacio? ¿Por qué caen las cosas cuando las lanzas o las dejas caer? La respuesta es la gravedad: una fuerza invisible que atrae objetos entre sí. La gravedad de la Tierra es lo que te mantiene en el suelo y lo que hace que las cosas fallen. [²]",
+    "GravityCDesc2": "Una animación de la gravedad en acción. Albert Einstein describió la gravedad como una curvatura del espacio alrededor de un objeto, como una estrella o un planeta. Si hay otro objeto cerca, se mueve hacia esa curvatura. Crédito del texto: NASA",
+    "GravityDesc2": "¿Por qué aterrizas en el suelo cuando saltas en lugar de flotar en el espacio? ¿Por qué caen las cosas cuando las lanzas o las dejas caer? La respuesta es la gravedad: una fuerza invisible que atrae los objetos entre sí. La gravedad de la Tierra es lo que te mantiene en el suelo y hace que las cosas caigan. [²]",
     "GravityCDesc3": "El mito que una manzana en caída inspiró la ley de la gravedad de Isaac Newton.",
     "GravityDesc31": "Cualquier cosa que tenga masa también tiene gravedad. Los objetos con más masa tienen más gravedad. La gravedad también se debilita con la distancia. Por lo tanto, los objetos más cercanos son el uno al otro, más fuerte es su atracción gravitatoria.",
-    "GravityDesc32": "La gravedad de la Tierra proviene de toda su masa. Toda su masa hace un tirón gravitacional combinado en toda la masa en su cuerpo. Eso es lo que le da peso. Y si estuvieras en un planeta con menos masa que la Tierra, pesarías menos que tú aquí. [¹]",
+    "GravityDesc21": "La gravedad de la Tierra proviene de toda su masa. Esta atrae la masa de tu cuerpo y te da peso. Si estuvieras en un planeta con menos masa que la Tierra, pesarías menos que aquí. [¹]",
     "GravityDesc41": "Usted ejerce la misma fuerza gravitatoria en la Tierra que lo hace sobre usted. Pero debido a que la Tierra es mucho más masiva que tú, tu fuerza no tiene efecto en nuestro planeta.",
     "GravityDesc42": "Además, la gravedad varía en todo el planeta, no es homogénea.",
     "GravityDesc51": "Además, la menor gravedad registrada es en el",
@@ -115,5 +115,6 @@
     "GravityDesc54": " Océano Ártico",
     "GravityDesc55": "  con 9.8337 m/s². [²].",
     "ImageCredit": "Crédito de la imagen: NASA",
+    "GravityIllustrationAlt": "Comparación de tu peso en la Tierra, la Luna y otros planetas",
     "LocationSearch": "Buscar …"
 }

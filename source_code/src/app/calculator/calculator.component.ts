@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import type { OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { WrongValues, Gravity } from '../classes/gravity';
@@ -22,7 +22,10 @@ export class CalculatorComponent implements OnInit {
   gResult: string = "";
   decimalNumbers: string = "5";
   calcForm!: UntypedFormGroup;
-  gUnits: any[] = [];
+  readonly gUnits = [
+    { value: 0, label: 'Metric', symbol: 'm/s²' },
+    { value: 1, label: 'Imperial', symbol: 'ft/s²' }
+  ];
   private calculationId = 0;
 
   async calcGravity(latitude: number, altitude: number, selectedGUnits: number, longitude: number | null = null) {
@@ -92,19 +95,5 @@ export class CalculatorComponent implements OnInit {
     this.calcForm.controls['gUnits'].setValue(0, {onlySelf: true});
 
     this.onChanges();
-
-    this.gUnits = 
-    [
-      {
-        value:0,
-        name:"m/s²",
-        selected:"selected"
-      },
-      {
-        value:1,
-        name:"ft/s²",
-        selected:""
-      }
-    ];
   }
 }

@@ -1,6 +1,6 @@
 <div class="modal-header">
-    <h4 class="modal-title" id="modal-primary-title">Help</h4>
-    <button type="button" class="btn-close ms-auto" aria-label="Close" (click)="activeModal.dismiss('Cross click')"></button>
+    <h4 class="modal-title" id="modal-primary-title" translate>Help</h4>
+    <button type="button" class="btn-close ms-auto" [attr.aria-label]="'Close' | translate" (click)="activeModal.dismiss('Cross click')"></button>
 </div>
 <div class="modal-body">
     <ul ngbNav #nav="ngbNav" class="nav-tabs">
@@ -34,14 +34,14 @@
                 <p translate>GravityDesc31</p>
                 <p translate>GravityDesc21</p>
                 <div class="centered">
-                    <img class="horizontalMax" src="./assets/img/whatIsGravity.jpg">
+                    <img class="horizontalMax" [src]="gravityIllustration" [alt]="'GravityIllustrationAlt' | translate">
                 </div>
-                <p class="caption txtRight" translate>ImageCredit</p>
                 <p translate>GravityDesc41</p>
                 <div class="centered">
                     <img class="imgRotation" src="./assets/img/GRACE_globe_animation.gif">
                 </div>
-                <p class="caption" translate>GravityDesc21</p>
+                <p class="caption" translate>GravityCDesc</p>
+                <p class="caption txtRight" translate>ImageCredit</p>
                 <p><span translate>GravityDesc51</span> <a target="blank" href="https://goo.gl/maps/Vah5YCPKbk32"><span translate>GravityDesc52</span></a><span translate>GravityDesc53</span><a target="blank" href="https://goo.gl/maps/tc287in2Vnt"><span translate>GravityDesc54</span></a><span translate>GravityDesc55</span></p>
                 <h4 translate>AstronomicalGravityCorrection</h4>
                 <p translate>AstronomicalGravityIntro</p>

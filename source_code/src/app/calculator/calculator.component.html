@@ -22,7 +22,7 @@
             <label for="cmbUnits" class="form-label" translate>Units</label>
             <select id="cmbUnits" class="form-select" formControlName="gUnits">
                 @for (option of gUnits; track option.value) {
-                    <option [value]="option.value">{{option.name}}</option>
+                    <option [value]="option.value">{{ option.label | translate }} ({{ option.symbol }})</option>
                 }
             </select>
         </div>
