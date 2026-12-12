@@ -11,16 +11,16 @@
             <h3 translate>GravityTitle1</h3>
             <p translate>GravityDesc11</p>
             <p translate>GravityDesc12</p>
-            <div class="centered">
-                <img class="imgApple" src="./assets/img/newtonApple.jpg">
-            </div>
-            <p class="caption" translate>GravityCDesc3</p>
+            <figure class="help-figure">
+                <img class="help-apple" src="./assets/img/newtonApple.jpg" width="345" height="346" alt="">
+                <figcaption class="caption" translate>GravityCDesc3</figcaption>
+            </figure>
             <h4 translate>Gravity4</h4>
             <p translate>GravityDesc2</p>
-            <div class="centered">
-                <img class="horizontalMax" src="./assets/img/einstein-gravitational-wave.gif">
-            </div>
-            <p class="caption" translate>GravityCDesc2</p>
+            <figure class="help-figure">
+                <img src="./assets/img/einstein-gravitational-wave.gif" width="625" height="352" alt="">
+                <figcaption class="caption" translate>GravityCDesc2</figcaption>
+            </figure>
             <p class="caption"><span translate>MoreInformation</span>:</p>
             <p class="caption">¹ <span translate>Gravity2_1</span>&nbsp;<a target="blank" href="https://en.wikipedia.org/wiki/Gravity">en.wikipedia.org/wiki/Gravity</a></p>
             <p class="caption">² <span translate>GravityTitle1</span>&nbsp;<a target="blank" href="https://spaceplace.nasa.gov/what-is-gravity/en/">spaceplace.nasa.gov/what-is-gravity/en</a></p>
@@ -33,24 +33,24 @@
                 <h3 translate>GravityTitle2</h3>
                 <p translate>GravityDesc31</p>
                 <p translate>GravityDesc21</p>
-                <div class="centered">
-                    <img class="horizontalMax" [src]="gravityIllustration" [alt]="'GravityIllustrationAlt' | translate">
-                </div>
+                <figure class="help-figure">
+                    <img [src]="gravityIllustration" [alt]="'GravityIllustrationAlt' | translate">
+                </figure>
                 <p translate>GravityDesc41</p>
-                <div class="centered">
-                    <img class="imgRotation" src="./assets/img/GRACE_globe_animation.gif">
-                </div>
-                <p class="caption" translate>GravityCDesc</p>
-                <p class="caption txtRight" translate>ImageCredit</p>
+                <figure class="help-figure">
+                    <img class="help-globe" src="./assets/img/GRACE_globe_animation.gif" width="455" height="455" alt="">
+                    <figcaption class="caption">
+                        <div translate>GravityCDesc</div>
+                        <div class="help-image-credit" translate>ImageCredit</div>
+                    </figcaption>
+                </figure>
                 <p><span translate>GravityDesc51</span> <a target="blank" href="https://goo.gl/maps/Vah5YCPKbk32"><span translate>GravityDesc52</span></a><span translate>GravityDesc53</span><a target="blank" href="https://goo.gl/maps/tc287in2Vnt"><span translate>GravityDesc54</span></a><span translate>GravityDesc55</span></p>
                 <h4 translate>AstronomicalGravityCorrection</h4>
                 <p translate>AstronomicalGravityIntro</p>
-                <figure>
-                    <div class="centered">
-                        <img class="horizontalMax h-auto" src="./assets/img/Earth-Moon-Orbit-Sun.gif" width="777" height="437"
-                             [alt]="'AstronomicalGravityImageAlt' | translate" loading="lazy">
-                    </div>
-                    <figcaption class="caption mt-2" translate>AstronomicalGravityCaption</figcaption>
+                <figure class="help-figure">
+                    <img src="./assets/img/Earth-Moon-Orbit-Sun.gif" width="777" height="437"
+                         [alt]="'AstronomicalGravityImageAlt' | translate" loading="lazy">
+                    <figcaption class="caption" translate>AstronomicalGravityCaption</figcaption>
                 </figure>
                 <p class="caption"><span translate>MoreInformation</span>:</p>
                 <p class="caption">¹ <span translate>GravityTitle1</span>&nbsp;<a target="blank" href="https://spaceplace.nasa.gov/what-is-gravity/en/">spaceplace.nasa.gov/what-is-gravity/en</a></p>

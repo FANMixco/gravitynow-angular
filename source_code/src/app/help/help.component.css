@@ -10,18 +10,30 @@
     font-style: italic;
 }
 
-.horizontalMax {
+.help-figure {
+    margin: 0 0 1rem;
+}
+
+.help-figure img {
+    display: block;
     max-width: 100%;
+    height: auto;
+    margin-inline: auto;
 }
 
-.imgApple {
-    max-width: 256px;
+.help-figure .help-apple {
+    max-width: min(100%, 256px);
 }
 
-.txtRight {
-    text-align: right;
-}
-
-.imgRotation {
+.help-figure .help-globe {
     max-width: 75%;
+}
+
+.help-figure figcaption {
+    margin-top: 0.5rem;
+}
+
+.help-image-credit {
+    margin-top: 0.25rem;
+    text-align: right;
 }
