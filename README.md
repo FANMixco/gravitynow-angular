@@ -12,9 +12,9 @@ https://2014.spaceappschallenge.org/awards/#globalawards
 
 You can download our apps:
 
-|Play Store|Amazon Appstore|Huawei AppGallery|
-|:------------:|:------------:|:------------:|
-[![Gravity Now!](https://raw.githubusercontent.com/FANMixco/federiconavarrete/master/img/stores_badges/google_play_micro.png)](https://bit.ly/3rv7vS5)|[![Gravity Now!](https://raw.githubusercontent.com/FANMixco/federiconavarrete/master/img/stores_badges/amazon_micro.png)](https://amzn.to/3y2egwV)|[![Gravity Now!](https://raw.githubusercontent.com/FANMixco/federiconavarrete/master/img/stores_badges/huawei_micro.png)](https://bit.ly/3iBkjly)|
+|Play Store|Amazon Appstore|Huawei AppGallery|Galaxy Store|
+|:------------:|:------------:|:------------:|:------------:|
+|[![Gravity Now!](https://raw.githubusercontent.com/FANMixco/federiconavarrete/master/img/stores_badges/button-google-play.svg)](https://bit.ly/3rv7vS5)|[![Gravity Now!](https://raw.githubusercontent.com/FANMixco/federiconavarrete/master/img/stores_badges/button-amazon-appstore.svg)](https://amzn.to/3y2egwV)|[![Gravity Now!](https://raw.githubusercontent.com/FANMixco/federiconavarrete/master/img/stores_badges/button-huawei-appgallery.svg)](https://bit.ly/3iBkjly)|[![Gravity Now!](https://raw.githubusercontent.com/FANMixco/federiconavarrete/master/img/stores_badges/button-galaxy-store.svg)](https://bit.ly/4jPKMwQ)|
 
 _They are also available in **Xiaomi GetApps** and **OPPO App Market**._
 
